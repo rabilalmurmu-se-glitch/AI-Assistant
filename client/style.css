@@ -1,0 +1,157 @@
+:root {
+  --bg-light: linear-gradient(135deg, #e0f7fa, #e1bee7);
+  --bg-dark: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --orb-color: rgba(255, 255, 255, 0.1);
+  --orb-border: rgba(255, 255, 255, 0.3);
+  --glow-color: rgba(0, 200, 255, 0.8);
+  --text-light: #333;
+  --text-dark: #f2f2f2;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: all 0.5s ease;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: var(--bg-dark);
+    color: var(--text-dark);
+  }
+}
+
+.ambient-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 200, 255, 0.2) 0%,
+    transparent 70%
+  );
+  filter: blur(60px);
+  animation: ambient-pulse 3s infinite ease-in-out;
+}
+
+@keyframes ambient-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.glass-orb {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: var(--orb-color);
+  border: 1px solid var(--orb-border);
+  box-shadow: 0 0 40px var(--glow-color),
+    inset 0 0 25px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px) saturate(180%);
+  -webkit-backdrop-filter: blur(15px) saturate(180%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.orb-glow-layer {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(0, 200, 255, 0.3),
+    transparent 70%
+  );
+  box-shadow: 0 0 80px rgba(0, 200, 255, 0.4);
+  filter: blur(10px);
+  z-index: 1;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.status-text {
+  margin-top: 40px;
+  font-size: 1.1rem;
+  opacity: 0.85;
+  letter-spacing: 0.5px;
+}
+
+.speaking {
+  animation: glowSpeak 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes glowSpeak {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+    box-shadow: 0 0 50px rgba(0, 200, 255, 0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow: 0 0 100px rgba(0, 255, 255, 0.7);
+  }
+}
+#glow {
+  cursor: pointer;
+}
+
+.controls {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: none;
+  background: rgba(0, 200, 255, 0.2);
+  color: var(--text-light);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.3);
+  cursor: pointer;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  font-size: larger;
+  &:hover {
+    background: rgba(0, 200, 255, 0.4);
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.5);
+  }
+}
