@@ -29,10 +29,7 @@ function speak(text) {
   };
   utterance.onend = () => {
     glow.classList.remove("speaking");
-    setTimeout(() => {
-      recognition.start();
-      statusText.textContent = "Listening...";
-    }, 100);
+    statusText.textContent = "Tap on mic to speak.";
   };
   utterance.onerror = (event) => {
     console.error("Speech synthesis error:", event.error);
@@ -59,15 +56,6 @@ recognition.onresult = async (event) => {
 recognition.onerror = (event) => {
   console.error("Speech recognition error:", event.error);
   statusText.textContent = `Error: ${event.error}`;
-};
-
-recognition.onend = () => {
-  if (!synth.speaking && statusText.textContent != "Stopped listening.") {
-    setTimeout(() => {
-      recognition.start();
-      statusText.textContent = "Listening...";
-    }, 100);
-  }
 };
 
 // === BUTTON EVENT LISTENERS ===
